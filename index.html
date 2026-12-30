@@ -5,40 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>yamstrr</title>
   <meta name="description" content="Personal site and blog of yamstrr.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1><a href="index.html">yamstrr</a></h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="#posts">Posts</a>
-    </nav>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">yamstrr</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a class="current" href="index.html">About</a></li>
+          <li><a href="#posts">Blog</a></li>
+          <li><a href="https://github.com/yamstrr" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="posts">
-      <h2>Posts</h2>
-      <ul>
-        <li>
-          <article>
-            <time datetime="2026-12-30">2026-12-30</time>
-            <h3><a href="posts/hello-world.html">Hello, world</a></h3>
-            <p>First post on the new site.</p>
-          </article>
-        </li>
-        <li>
-          <article>
-            <time datetime="2026-12-30">2026-12-30</time>
-            <h3><a href="posts/getting-started.html">Getting started</a></h3>
-            <p>How this site is structured and how to add a new post.</p>
-          </article>
-        </li>
-      </ul>
-    </section>
+    <div class="container">
+      <section class="intro-layout" id="about">
+        <div class="intro">
+          <h1>yamstrr</h1>
+          <p>Personal site and blog.</p>
+          <p>Write your biography here. Add links to social profiles or other places you want to point readers to.</p>
+          <p>Add a picture, address, or contact info in the sidebar. Edit the text in <code>index.html</code> and the styles in <code>css/style.css</code>.</p>
+        </div>
+        <aside class="profile" aria-label="Profile">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="https://github.com/yamstrr" rel="noopener">GitHub</a></li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section" id="posts">
+        <h2 class="section-title">Posts</h2>
+        <ul class="post-list">
+          <li class="post-item">
+            <time class="post-date" datetime="2026-12-30">2026-12-30</time>
+            <div class="post-summary">
+              <h3><a href="posts/hello-world.html">Hello, world</a></h3>
+              <p>First post on the new site.</p>
+            </div>
+          </li>
+          <li class="post-item">
+            <time class="post-date" datetime="2026-12-30">2026-12-30</time>
+            <div class="post-summary">
+              <h3><a href="posts/getting-started.html">Getting started</a></h3>
+              <p>How this site is structured and how to add a new post.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 yamstrr</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 yamstrr</p>
+    </div>
   </footer>
 </body>
 </html>
