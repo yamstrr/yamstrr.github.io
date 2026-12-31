@@ -1,63 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>yamstrr</title>
-  <meta name="description" content="Personal site and blog of yamstrr.">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="index.html">yamstrr</a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a class="current" href="index.html">About</a></li>
-          <li><a href="#posts">Blog</a></li>
-          <li><a href="https://github.com/yamstrr" rel="noopener">GitHub</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+---
+layout: default
+title: Home
+---
 
-  <main>
-    <div class="container">
-      <section class="intro-layout" id="about">
-        <div class="intro">
-          <h1>yamstrr</h1>
-          <p>Personal site and blog.</p>
-          <p>Write your biography here. Add links to social profiles or other places you want to point readers to.</p>
-          <p>Add a picture, address, or contact info here if you want. Edit the text in <code>index.html</code> and the styles in <code>css/style.css</code>.</p>
-        </div>
-      </section>
+<div class="posts">
+  {% for post in paginator.posts %}
+  <article class="post">
+    <h1 class="post-title">
+      <a href="{{ post.url | relative_url }}">
+        {{ post.title }}
+      </a>
+    </h1>
 
-      <section class="section" id="posts">
-        <h2 class="section-title">Posts</h2>
-        <ul class="post-list">
-          <li class="post-item">
-            <time class="post-date" datetime="2026-12-30">2026-12-30</time>
-            <div class="post-summary">
-              <h3><a href="posts/hello-world.html">Hello, world</a></h3>
-              <p>First post on the new site.</p>
-            </div>
-          </li>
-          <li class="post-item">
-            <time class="post-date" datetime="2026-12-30">2026-12-30</time>
-            <div class="post-summary">
-              <h3><a href="posts/getting-started.html">Getting started</a></h3>
-              <p>How this site is structured and how to add a new post.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-    </div>
-  </main>
+    <time datetime="{{ post.date | date_to_xmlschema }}" class="post-date">{{ post.date | date_to_string }}</time>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 yamstrr</p>
-    </div>
-  </footer>
-</body>
-</html>
+    {{ post.content }}
+  </article>
+  {% endfor %}
+</div>
+
+<div class="pagination">
+  {% if paginator.next_page %}
+    <a class="pagination-item older" href="{{ paginator.next_page_path | relative_url }}">Older</a>
+  {% else %}
+    <span class="pagination-item older">Older</span>
+  {% endif %}
+  {% if paginator.previous_page %}
+    <a class="pagination-item newer" href="{{ paginator.previous_page_path | relative_url }}">Newer</a>
+  {% else %}
+    <span class="pagination-item newer">Newer</span>
+  {% endif %}
+</div>
