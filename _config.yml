@@ -2,14 +2,12 @@
 title: yamstrr
 description: Personal site and blog of yamstrr.
 url: https://yamstrr.github.io
-paginate: 5
 baseurl: ""
 permalink: pretty
 
 # Gems
 plugins:
   - jekyll-gist
-  - jekyll-paginate
   - jekyll-seo-tag
 
 # Optimize Jekyll
