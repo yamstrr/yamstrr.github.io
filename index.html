@@ -3,18 +3,21 @@ layout: default
 title: Home
 ---
 
-<div class="posts">
+<!-- Edit this welcome message to introduce your site. -->
+<section>
+  <h1>Welcome</h1>
+  <p>Welcome to my personal site and blog.</p>
+</section>
+
+<section class="posts" aria-labelledby="posts-heading">
+  <h2 id="posts-heading">Posts</h2>
   {% for post in site.posts %}
   <article class="post">
-    <h1 class="post-title">
-      <a href="{{ post.url | relative_url }}">
-        {{ post.title }}
-      </a>
-    </h1>
-
+    <h3 class="post-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </h3>
     <time datetime="{{ post.date | date_to_xmlschema }}" class="post-date">{{ post.date | date_to_string }}</time>
-
-    {{ post.content }}
+    {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
   </article>
   {% endfor %}
-</div>
+</section>

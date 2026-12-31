@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Hello, world
+description: Welcome to my new site.
 ---
 
 Welcome to my new site, built with [Jekyll](https://jekyllrb.com) and the [Dark Poole](https://github.com/andrewhwanpark/dark-poole) theme.
