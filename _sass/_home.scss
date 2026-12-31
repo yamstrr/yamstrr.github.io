@@ -1,0 +1,55 @@
+// Compact homepage list, independent of the full article layout.
+.home-intro {
+  margin-bottom: 3rem;
+
+  h1 {
+    margin-top: 0;
+    margin-bottom: .5rem;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.home-posts {
+  margin-bottom: 3rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--gray-600);
+  }
+}
+
+.home-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding-block: .75rem;
+  }
+
+  a {
+    color: var(--heading-color);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+
+  time {
+    font-size: .8rem;
+    color: var(--gray-600);
+    white-space: nowrap;
+  }
+}

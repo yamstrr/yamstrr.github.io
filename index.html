@@ -4,20 +4,19 @@ title: Home
 ---
 
 <!-- Edit this welcome message to introduce your site. -->
-<section>
+<section class="home-intro">
   <h1>Welcome</h1>
-  <p>Welcome to my personal site and blog.</p>
+  <p>My personal site and blog.</p>
 </section>
 
-<section class="posts" aria-labelledby="posts-heading">
+<section class="home-posts" aria-labelledby="posts-heading">
   <h2 id="posts-heading">Posts</h2>
-  {% for post in site.posts %}
-  <article class="post">
-    <h3 class="post-title">
+  <ul class="home-post-list">
+    {% for post in site.posts %}
+    <li>
       <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    </h3>
-    <time datetime="{{ post.date | date_to_xmlschema }}" class="post-date">{{ post.date | date_to_string }}</time>
-    {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
-  </article>
-  {% endfor %}
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
